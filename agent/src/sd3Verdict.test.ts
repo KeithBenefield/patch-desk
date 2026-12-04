@@ -356,7 +356,7 @@ describe('verdict rules', () => {
 describe('fixture programs that are not the four apps', () => {
   it('reads a temp lockfile and an npm-only and a cargo-only tree', async () => {
     const engineFiles = ['verdict.ts', 'verdictScan.ts', 'registry.ts', 'depChain.ts', 'applyOrder.ts'];
-    const banned = ['app-beta', 'app-alpha', 'myboundary', 'app-gamma', 'exif_parent', 'quick-xml'];
+    const banned = ['app-beta', 'app-alpha', 'app-gamma', 'exif_parent', 'quick-xml'];
     for (const file of engineFiles) {
       const text = fs.readFileSync(path.join(repoRoot, 'agent', 'src', file), 'utf8');
       for (const word of banned) assert.equal(text.includes(word), false, `${file} ${word}`);

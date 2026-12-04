@@ -12,7 +12,6 @@ import {
 import { scanProgram } from './scan.js';
 import { RUSQLITE_FOR_CURRENT_SQLITE } from './sqlite.js';
 import { finishJob, progressInRange, startJob, updateJob } from './jobs.js';
-import { corePackageResult } from './myboundaryCore.js';
 import { readCargoPackageVersion as readPackageVersion, readNpmPackageVersion, readPeerDependents } from './installedVersion.js';
 import {
   decideApply,
@@ -655,7 +654,6 @@ async function patchOneProgram(
     return base;
   }
 
-  const coreResult = await corePackageResult(program, opts.trigger, opts.dryRun);
 
   let report = loadLatestReport(program.id);
   const missingVerdict = Boolean(report?.findings.some((f) => !f.verdict));
@@ -680,7 +678,7 @@ async function patchOneProgram(
   });
 
   if (!targets.length) {
-    base.packages = coreResult ? [coreResult] : [];
+    base.packages = [];
     if (opts.rescan && !opts.dryRun) {
       updateJob({
         percent: bandTo - 2,
@@ -1201,7 +1199,7 @@ async function patchOneProgram(
     }
   }
 
-  base.packages = coreResult ? [coreResult, ...packageResults] : packageResults;
+  base.packages = packageResults;
   if (stopReason) base.error = stopReason;
 
   if (opts.dryRun) {
