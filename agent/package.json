@@ -1,0 +1,25 @@
+{
+  "name": "@security-desk/agent",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "scan": "tsx src/cli-scan.ts",
+    "patch": "tsx src/cli-patch.ts",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --test src/myboundaryCore.test.ts src/sd1Safety.test.ts src/sd2Safety.test.ts src/sd3Verdict.test.ts src/postBuildCopy.test.ts src/sd4Engine.test.ts src/sd4aTransitive.test.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.3.0",
+    "tsx": "^4.20.4",
+    "typescript": "~5.9.2"
+  }
+}

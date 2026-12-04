@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "programs": [
+    {
+      "id": "example-tauri-app",
+      "name": "Example Tauri App",
+      "kind": "tauri-rust",
+      "enabled": false,
+      "roots": {
+        "cargo": "../example-tauri-app/src-tauri",
+        "npm": "../example-tauri-app",
+        "repo": "../example-tauri-app"
+      },
+      "commands": {
+        "run": { "cwd": "npm", "command": "npm", "args": ["run", "tauri", "--", "dev"] },
+        "build": { "cwd": "npm", "command": "npm", "args": ["run", "tauri", "--", "build"] }
+      },
+      "processNames": ["example-tauri-app"],
+      "devPorts": [5199],
+      "versionFiles": [
+        { "root": "npm", "path": "package.json" },
+        { "root": "cargo", "path": "Cargo.toml" },
+        { "root": "cargo", "path": "tauri.conf.json" }
+      ],
+      "smokeRun": {
+        "env": { "EXAMPLE_APP_DB_PATH": "../example-tauri-app/test-data/smoke.db" },
+        "requiredFiles": ["../example-tauri-app/test-data/smoke.db"]
+      },
+      "notes": "Sample entry. Copy this file to config/programs.json and point roots at your own repo."
+    },
+    {
+      "id": "example-cli",
+      "name": "Example Rust CLI",
+      "kind": "rust-bin",
+      "enabled": false,
+      "roots": {
+        "cargo": "../example-cli",
+        "repo": "../example-cli"
+      },
+      "commands": {
+        "run": { "cwd": "cargo", "command": "cargo", "args": ["run", "--release"] },
+        "build": { "cwd": "cargo", "command": "cargo", "args": ["build", "--release"] }
+      },
+      "processNames": ["example-cli"],
+      "devPorts": [],
+      "versionFiles": [{ "root": "cargo", "path": "Cargo.toml" }],
+      "notes": "Sample entry for a plain Cargo binary."
+    }
+  ]
+}

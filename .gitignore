@@ -1,0 +1,23 @@
+node_modules/
+dist/
+data/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+.vite/
+ui/dist/
+agent/dist/
+desktop/target/
+*.tsbuildinfo
+
+# Your own program list. Start from config/programs.example.json.
+config/programs.json
+
+# Local agent reports.
+reports/
+.idea/
+.vscode/
+!/.vscode/extensions.json

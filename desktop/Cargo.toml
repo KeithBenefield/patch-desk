@@ -1,0 +1,16 @@
+[package]
+name = "security-desk-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Minimal WebView2 shell for Patch Desk (loads local Node UI — not a Tauri app)"
+license = "MIT"
+publish = false
+
+[dependencies]
+tao = "0.35"
+wry = "0.55"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

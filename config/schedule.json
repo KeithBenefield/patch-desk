@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "enabled": false,
+  "interval": "weekly",
+  "hourLocal": 9,
+  "minuteLocal": 0,
+  "weekday": 1,
+  "dayOfMonth": 1,
+  "lastRunAt": null,
+  "nextRunAt": null,
+  "autoPatchPolicy": "off",
+  "lastPatchAt": null
+}

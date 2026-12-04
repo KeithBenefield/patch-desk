@@ -1,0 +1,40 @@
+{
+  "name": "security-desk",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Fleet security dashboard — Cargo advisories, program cards, manual + scheduled scans",
+  "type": "module",
+  "workspaces": [
+    "agent",
+    "ui"
+  ],
+  "scripts": {
+    "dev": "concurrently -n agent,ui -c blue,magenta \"npm run dev -w agent\" \"npm run dev -w ui\"",
+    "dev:agent": "npm run dev -w agent",
+    "dev:ui": "npm run dev -w ui",
+    "build": "npm run build -w agent && npm run build -w ui",
+    "test": "npm test -w agent",
+    "start": "npm run start -w agent",
+    "scan": "npm exec -w agent -- tsx src/cli-scan.ts",
+    "patch": "npm exec -w agent -- tsx src/cli-patch.ts",
+    "daily-scan": "npm exec -w agent -- tsx src/cli-daily-scan.ts",
+    "release": "npm exec -w agent -- tsx src/cli-release.ts",
+    "desktop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/desktop.ps1",
+    "desktop:dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/desktop.ps1 -Dev",
+    "desktop:build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/desktop.ps1 -BuildOnly",
+    "desktop:launch": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/desktop.ps1 -SkipBuild",
+    "desktop:shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-shortcut.ps1",
+    "desktop:shell": "cargo run --release --manifest-path desktop/Cargo.toml"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KeithBenefield/patch-desk"
+  },
+  "license": "MIT"
+}

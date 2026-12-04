@@ -1,0 +1,360 @@
+@import 'tailwindcss';
+
+:root {
+  --color-bg-base: #ffffff;
+  --color-bg-surface: #f8f9fa;
+  --color-bg-elevated: #ffffff;
+  --color-text-primary: #111827;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #6366f1;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.08);
+  --glass-blur: 0px;
+  --color-on-accent: #ffffff;
+  --color-success: #10b981;
+  --color-success-subtle: #d1fae5;
+  --color-success-foreground: #065f46;
+  --color-warning: #f59e0b;
+  --color-warning-subtle: #fef3c7;
+  --color-warning-foreground: #92400e;
+  --color-danger: #dc2626;
+  --color-danger-subtle: #fee2e2;
+  --color-danger-foreground: #b91c1c;
+  --color-info: var(--color-accent);
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.dark {
+  --color-bg-base: #111827;
+  --color-bg-surface: #1f2937;
+  --color-bg-elevated: #374151;
+  --color-text-primary: #f3f4f6;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
+  --color-border: #4b5563;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --color-success-subtle: color-mix(in srgb, var(--color-success) 22%, transparent);
+  --color-success-foreground: #34d399;
+  --color-warning-subtle: color-mix(in srgb, var(--color-warning) 22%, transparent);
+  --color-warning-foreground: #fbbf24;
+  --color-danger-subtle: color-mix(in srgb, var(--color-danger) 22%, transparent);
+  --color-danger-foreground: #f87171;
+}
+
+html.design-liquid-glass.light {
+  --color-bg-base: rgba(255, 255, 255, 0.42);
+  --color-bg-surface: rgba(255, 255, 255, 0.55);
+  --color-bg-elevated: rgba(255, 255, 255, 0.72);
+  --color-text-primary: var(--glass-text-primary, #1e1b4b);
+  --color-text-secondary: var(--glass-text-secondary, #4338ca);
+  --color-text-muted: var(--glass-text-muted, #6366a0);
+  --color-border: rgba(255, 255, 255, 0.55);
+  --glass-blur: 20px;
+  --shadow-glass: 0 8px 40px rgba(99, 102, 241, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+html.design-liquid-glass.dark {
+  --color-bg-base: rgba(15, 23, 42, 0.45);
+  --color-bg-surface: rgba(30, 41, 59, 0.55);
+  --color-bg-elevated: rgba(51, 65, 85, 0.65);
+  --color-text-primary: var(--glass-text-primary, #f1f5f9);
+  --color-text-secondary: var(--glass-text-secondary, #c7d2fe);
+  --color-text-muted: var(--glass-text-muted, #94a3b8);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --glass-blur: 24px;
+  --shadow-glass: 0 12px 48px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.app-ambient {
+  display: none;
+}
+
+html.design-liquid-glass .app-ambient {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--glass-ambient-bg);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+html.design-liquid-glass .app-shell {
+  background-color: transparent;
+}
+
+html.design-liquid-glass body,
+html.design-liquid-glass {
+  background: transparent;
+}
+
+html.design-liquid-glass .glass-panel {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-panel {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 1rem;
+}
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.ui-button:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.ui-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-button-primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: transparent;
+}
+
+.ui-button-danger {
+  background: var(--color-danger);
+  color: #fff;
+  border-color: transparent;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.badge-success {
+  background: var(--color-success-subtle);
+  color: var(--color-success-foreground);
+}
+
+.badge-warning {
+  background: var(--color-warning-subtle);
+  color: var(--color-warning-foreground);
+}
+
+.badge-danger {
+  background: var(--color-danger-subtle);
+  color: var(--color-danger-foreground);
+}
+
+.badge-muted {
+  background: color-mix(in srgb, var(--color-text-muted) 18%, transparent);
+  color: var(--color-text-muted);
+}
+
+.badge-info {
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--color-accent);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* ── Finding rows: uniform action column, long titles don't shove buttons ── */
+.finding-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  align-items: start;
+  max-width: 100%;
+}
+
+.verdict-reason,
+.apply-order,
+.gate-preview,
+.step-result {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.verdict-summary {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  max-width: 100%;
+}
+
+article {
+  overflow-x: hidden;
+}
+
+.finding-main {
+  min-width: 0;
+}
+
+.finding-title {
+  /* Clamp long advisory titles so row height stays predictable */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.finding-id {
+  white-space: nowrap;
+}
+
+.finding-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.35rem;
+  align-items: center;
+  overflow: hidden;
+}
+
+.finding-meta-chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finding-meta-chip.finding-note {
+  flex: 1 1 100%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  word-break: break-word;
+}
+
+.finding-meta-sep {
+  opacity: 0.55;
+}
+
+.finding-actions {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, max-content) minmax(6.5rem, 1fr) minmax(7.5rem, 1.2fr);
+  gap: 0.35rem;
+  align-items: center;
+  justify-items: stretch;
+  flex-shrink: 0;
+}
+
+.finding-btn,
+.finding-btn-spacer {
+  min-width: 6.5rem;
+  min-height: 1.75rem;
+  box-sizing: border-box;
+}
+
+.finding-btn {
+  padding-left: 0.4rem !important;
+  padding-right: 0.4rem !important;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.finding-btn-spacer {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.finding-select {
+  width: 100%;
+  min-height: 1.75rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1100px) {
+  .finding-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .finding-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .finding-actions {
+    width: 100%;
+    grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .finding-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .finding-btn,
+  .finding-btn-spacer {
+    width: 100%;
+  }
+}
+
+/* ── Job progress bar ── */
+.job-progress-track {
+  width: 100%;
+  height: 0.55rem;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.job-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+  min-width: 0;
+}
+
+.job-progress-indeterminate {
+  animation: job-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes job-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
